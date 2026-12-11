@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Test TOAFL - 150 Soal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:10px}
+.container{max-width:800px;margin:0 auto;background:#fff;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,0.2);overflow:hidden}
+.header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:20px;text-align:center}
+.header h1{font-size:22px;margin-bottom:5px}
+.header p{font-size:14px;opacity:0.9}
+.info-bar{background:#f8f9fa;padding:15px;border-bottom:2px solid #e9ecef;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.info-item{font-size:13px;color:#495057}
+.info-item strong{color:#2a5298}
+.timer{background:#dc3545;color:#fff;padding:8px 15px;border-radius:20px;font-weight:bold;font-size:14px}
+.timer.warning{background:#ffc107;color:#000}
+.timer.danger{background:#dc3545;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.form-section{padding:20px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;margin-bottom:5px;font-weight:bold;color:#495057;font-size:14px}
+.form-group input,.form-group select{width:100%;padding:12px;border:2px solid #dee2e6;border-radius:8px;font-size:14px}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#2a5298}
+.btn{padding:12px 25px;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:#2a5298;color:#fff;width:100%}
+.btn-primary:hover{background:#1e3c72}
+.btn-success{background:#28a745;color:#fff}
+.btn-warning{background:#ffc107;color:#000}
+.btn-danger{background:#dc3545;color:#fff}
+.btn-secondary{background:#6c757d;color:#fff}
+.btn-audio{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;padding:15px 25px;font-size:16px;width:100%;margin:10px 0}
+.btn-audio:hover{background:linear-gradient(135deg,#c0392b,#a93226)}
+.btn-audio.playing{background:linear-gradient(135deg,#27ae60,#229954);animation:audioPulse 1.5s infinite}
+@keyframes audioPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.question-container{padding:20px;display:none}
+.question-container.active{display:block}
+.progress-bar{background:#e9ecef;height:8px;border-radius:4px;margin-bottom:20px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#28a745,#20c997);height:100%;transition:width 0.3s}
+.section-title{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:15px;border-radius:10px;margin-bottom:20px;text-align:center}
+.section-title h2{font-size:18px;margin-bottom:5px}
+.section-title p{font-size:13px;opacity:0.9}
+.question-box{background:#f8f9fa;border:2px solid #dee2e6;border-radius:10px;padding:15px;margin-bottom:15px}
+.question-number{background:#2a5298;color:#fff;padding:5px 12px;border-radius:15px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:10px}
+.question-text{font-size:15px;color:#212529;margin-bottom:15px;line-height:1.6;font-weight:500}
+.audio-box{background:linear-gradient(135deg,#fff5e6,#ffe8cc);border:3px solid #ff9800;border-radius:12px;padding:20px;margin-bottom:15px;text-align:center}
+.audio-box .audio-icon{font-size:40px;margin-bottom:10px}
+.audio-box .audio-title{font-weight:bold;color:#e65100;margin-bottom:10px;font-size:16px}
+.audio-box .audio-info{font-size:12px;color:#666;margin-top:10px;line-height:1.5}
+.audio-controls{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.audio-controls button{flex:1;min-width:120px}
+.speed-control{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-size:13px}
+.speed-control input{width:100px}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:center;padding:12px;background:#fff;border:2px solid #dee2e6;border-radius:8px;cursor:pointer;transition:all 0.2s}
+.option:hover{border-color:#2a5298;background:#f0f4ff}
+.option input{margin-right:10px;width:18px;height:18px;cursor:pointer}
+.option label{cursor:pointer;flex:1;font-size:14px;line-height:1.4}
+.option.selected{border-color:#28a745;background:#d4edda}
+.reading-box{background:#fff3cd;border:2px solid #ffc107;border-radius:10px;padding:15px;margin-bottom:15px}
+.reading-box .arabic-text{font-size:22px;text-align:right;direction:rtl;line-height:2;background:#fff;padding:15px;border-radius:8px;margin:10px 0;border-right:4px solid #ffc107}
+.nav-buttons{display:flex;justify-content:space-between;gap:10px;padding:20px;border-top:2px solid #e9ecef;background:#f8f9fa}
+.nav-buttons .btn{flex:1;font-size:14px;padding:10px}
+.question-nav{padding:15px;background:#f8f9fa;border-top:1px solid #e9ecef;display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.q-nav-btn{padding:8px;border:1px solid #dee2e6;background:#fff;border-radius:5px;cursor:pointer;font-size:11px;text-align:center}
+.q-nav-btn.answered{background:#28a745;color:#fff;border-color:#28a745}
+.q-nav-btn.current{background:#2a5298;color:#fff;border-color:#2a5298;font-weight:bold}
+.result-container{padding:20px;display:none;text-align:center}
+.result-container.active{display:block}
+.result-box{background:linear-gradient(135deg,#28a745,#20c997);color:#fff;padding:30px;border-radius:15px;margin-bottom:20px}
+.result-box h2{font-size:28px;margin-bottom:10px}
+.score{font-size:60px;font-weight:bold;margin:20px 0}
+.result-detail{text-align:left;background:#f8f9fa;padding:15px;border-radius:10px;margin-top:15px}
+.result-detail p{margin:8px 0;font-size:14px}
+.action-buttons{display:flex;flex-direction:column;gap:10px}
+.action-buttons .btn{width:100%}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;justify-content:center;align-items:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:#fff;border-radius:15px;padding:25px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h3{margin-bottom:15px;color:#2a5298}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:bold;margin-left:5px}
+.status-correct{background:#d4edda;color:#155724}
+.status-wrong{background:#f8d7da;color:#721c24}
+.warning-box{background:#fff3cd;border-left:4px solid #ffc107;padding:15px;border-radius:8px;margin:15px 0}
+.warning-box p{font-size:13px;color:#856404;margin-bottom:5px}
+.warning-box ul{font-size:13px;color:#856404;margin-left:20px}
+.tts-status{padding:10px;border-radius:8px;margin:10px 0;font-size:13px;text-align:center}
+.tts-status.success{background:#d4edda;color:#155724}
+.tts-status.error{background:#f8d7da;color:#721c24}
+.tts-status.warning{background:#fff3cd;color:#856404}
+@media(max-width:600px){
+.question-nav{grid-template-columns:repeat(8,1fr)}
+.header h1{font-size:18px}
+.score{font-size:48px}
+.audio-controls{flex-direction:column}
+.audio-controls button{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>📝 POST-TEST TOAFL</h1>
+<p>Test of Arabic as a Foreign Language - 150 Soal dengan Audio</p>
+</div>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="form-section">
+<h2 style="margin-bottom:15px;color:#2a5298">📋 Data Peserta</h2>
+<div class="form-group">
+<label>Nama Lengkap *</label>
+<input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+</div>
+<div class="form-group">
+<label>NIM *</label>
+<input type="text" id="nim" placeholder="Masukkan NIM" required>
+</div>
+<div class="form-group">
+<label>Kelas/Semester</label>
+<input type="text" id="kelas" placeholder="Contoh: PAI 3A">
+</div>
+<div class="form-group">
+<label>Nama Dosen</label>
+<input type="text" id="dosen" placeholder="Nama dosen pengampu">
+</div>
+<div class="form-group">
+<label>🔊 Kecepatan Audio</label>
+<select id="audioSpeed">
+<option value="0.7">Lambat (0.7x)</option>
+<option value="0.85" selected>Normal (0.85x)</option>
+<option value="1">Cepat (1x)</option>
+<option value="1.2">Sangat Cepat (1.2x)</option>
+</select>
+</div>
+
+<div id="ttsStatus" class="tts-status"></div>
+
+<div class="warning-box">
+<p><strong>⚠️ Petunjuk Penting:</strong></p>
+<ul>
+<li>Total: 150 soal (50 Listening + 40 Grammar + 50 Reading)</li>
+<li>Waktu: 115 menit</li>
+<li>🎧 Audio akan <strong>langsung bersuara</strong> menggunakan Text-to-Speech</li>
+<li>📢 Pastikan <strong>volume HP dinyalakan</strong></li>
+<li>🔁 Audio bisa diputar ulang</li>
+<li>🌐 Disarankan menggunakan <strong>Chrome</strong> untuk suara Arab terbaik</li>
+</ul>
+</div>
+<button class="btn btn-primary" onclick="mulaiTest()">🚀 MULAI TEST</button>
+</div>
+
+<!-- TEST SECTION -->
+<div id="testSection" style="display:none">
+<div class="info-bar">
+<div class="info-item"><strong id="infoNama">-</strong></div>
+<div class="info-item">Soal: <strong id="infoSoal">1/150</strong></div>
+<div class="timer" id="timer">115:00</div>
+</div>
+
+<div class="question-container active" id="questionContainer">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div id="questionContent"></div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+<button class="btn btn-warning" onclick="showNavModal()">📋 Navigasi</button>
+<button class="btn btn-primary" onclick="nextQuestion()">Selanjutnya ➡️</button>
+</div>
+
+<div class="question-nav" id="questionNav"></div>
+
+<div style="padding:15px;border-top:2px solid #e9ecef;background:#f8f9fa">
+<button class="btn btn-success" style="width:100%" onclick="konfirmasiSubmit()">✅ SELESAI & KIRIM JAWABAN</button>
+</div>
+</div>
+
+<!-- RESULT SECTION -->
+<div id="resultSection" class="result-container">
+<div class="result-box">
+<h2>✅ Test Selesai!</h2>
+<div class="score" id="finalScore">0</div>
+<p style="font-size:16px">Nilai Anda</p>
+</div>
+<div class="result-detail">
+<p><strong>Nama:</strong> <span id="rNama"></span></p>
+<p><strong>NIM:</strong> <span id="rNim"></span></p>
+<p><strong>Kelas:</strong> <span id="rKelas"></span></p>
+<p><strong>Dosen:</strong> <span id="rDosen"></span></p>
+<p><strong>Benar:</strong> <span id="rBenar"></span>/150</p>
+<p><strong>Waktu Selesai:</strong> <span id="rWaktu"></span></p>
+<hr style="margin:15px 0">
+<p><strong>📊 Detail Per Bagian:</strong></p>
+<p>• 🎧 Fahmul Masmu': <span id="rBag1"></span>/50</p>
+<p>• 📖 Fahmul Tarakib: <span id="rBag2"></span>/40</p>
+<p>• 📚 Fahmul Maqru': <span id="rBag3"></span>/50</p>
+</div>
+<div class="action-buttons" style="margin-top:20px">
+<button class="btn btn-success" onclick="shareToWhatsApp()">📱 Kirim ke Dosen via WhatsApp</button>
+<button class="btn btn-primary" onclick="downloadResult()">💾 Download Hasil (TXT)</button>
+<button class="btn btn-secondary" onclick="downloadJSON()">📄 Download Detail (JSON)</button>
+<button class="btn btn-warning" onclick="reviewAnswers()">🔍 Review Jawaban</button>
+</div>
+</div>
+</div>
+
+<!-- MODAL NAVIGASI -->
+<div class="modal" id="navModal">
+<div class="modal-content">
+<h3>📋 Navigasi Soal</h3>
+<p style="font-size:13px;color:#6c757d;margin-bottom:15px">Klik nomor soal untuk loncat</p>
+<div id="navGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:15px"></div>
+<div style="display:flex;gap:10px;font-size:12px;margin-bottom:15px;flex-wrap:wrap">
+<div><span style="display:inline-block;width:15px;height:15px;background:#28a745;border-radius:3px"></span> Sudah dijawab</div>
+<div><span style="display:inline-block;width:15px;height:15px;background:#2a5298;border-radius:3px"></span> Soal aktif</div>
+<div><span style="display:inline-block;width:15px;height:15px;background:#fff;border:1px solid #dee2e6;border-radius:3px"></span> Belum dijawab</div>
+</div>
+<button class="btn btn-primary" onclick="closeNavModal()">Tutup</button>
+</div>
+</div>
+
+<!-- MODAL KONFIRMASI -->
+<div class="modal" id="confirmModal">
+<div class="modal-content">
+<h3>⚠️ Konfirmasi Submit</h3>
+<p id="confirmText" style="margin:15px 0;color:#495057"></p>
+<div style="display:flex;gap:10px">
+<button class="btn btn-secondary" style="flex:1" onclick="closeConfirmModal()">Kembali</button>
+<button class="btn btn-success" style="flex:1" onclick="submitTest()">Ya, Kirim</button>
+</div>
+</div>
+</div>
+
+<script>
+// ============ TEXT-TO-SPEECH ENGINE ============
+let ttsReady = false;
+let arabicVoice = null;
+
+function checkTTS(){
+const statusEl = document.getElementById('ttsStatus');
+if(!('speechSynthesis' in window)){
+statusEl.className = 'tts-status error';
+statusEl.innerHTML = '❌ Browser tidak mendukung Text-to-Speech. Gunakan Chrome/Edge/Firefox.';
+return false;
+}
+
+const loadVoices = () => {
+const voices = speechSynthesis.getVoices();
+arabicVoice = voices.find(v => v.lang.startsWith('ar')) || 
+              voices.find(v => v.lang.includes('AR')) ||
+              voices.find(v => v.name.toLowerCase().includes('arabic'));
+
+if(arabicVoice){
+statusEl.className = 'tts-status success';
+statusEl.innerHTML = `✅ Audio Arab siap! Voice: <strong>${arabicVoice.name}</strong>`;
+ttsReady = true;
+} else if(voices.length > 0){
+statusEl.className = 'tts-status warning';
+statusEl.innerHTML = '⚠️ Voice Arab tidak ditemukan. Akan menggunakan voice default.';
+ttsReady = true;
+} else {
+statusEl.className = 'tts-status warning';
+statusEl.innerHTML = '⏳ Memuat voices... Mohon tunggu.';
+}
+};
+
+loadVoices();
+speechSynthesis.onvoiceschanged = loadVoices;
+return true;
+}
+
+function speakArabic(text, onEnd){
+speechSynthesis.cancel();
+const utterance = new SpeechSynthesisUtterance(text);
+utterance.lang = 'ar-SA';
+utterance.rate = parseFloat(document.getElementById('audioSpeed').value);
+utterance.pitch = 1;
+utterance.volume = 1;
+if(arabicVoice) utterance.voice = arabicVoice;
+
+utterance.onend = () => {
+if(onEnd) onEnd();
+updateAudioButton(false);
+};
+
+utterance.onerror = () => updateAudioButton(false);
+speechSynthesis.speak(utterance);
+updateAudioButton(true);
+}
+
+function stopSpeaking(){
+speechSynthesis.cancel();
+updateAudioButton(false);
+}
+
+function updateAudioButton(isPlaying){
+const btns = document.querySelectorAll('.btn-audio');
+btns.forEach(btn => {
+if(isPlaying){
+btn.classList.add('playing');
+btn.innerHTML = '🔊 Sedang Memutar... (Klik untuk Stop)';
+btn.onclick = stopSpeaking;
+} else {
+btn.classList.remove('playing');
+btn.innerHTML = '▶️ PUTAR AUDIO';
+const audioId = btn.getAttribute('data-audio-id');
+if(audioId) btn.onclick = () => playAudio(parseInt(audioId));
+}
+});
+}
+
+// ============ DATA 10 DIALOG ARAB ============
+const dialogData = {
+1: {
+title: "Dialog 1: Ahmad ke Perpustakaan",
+text: `أَحْمَدُ: السَّلَامُ عَلَيْكُمْ يَا أُسْتَاذُ.
+الأُسْتَاذُ: وَعَلَيْكُمُ السَّلَامُ، كَيْفَ حَالُكَ يَا أَحْمَدُ؟
+أَحْمَدُ: بِخَيْرٍ وَالحَمْدُ لِلَّهِ، كَيْفَ حَالُكَ أَنْتَ؟
+الأُسْتَاذُ: بِخَيْرٍ، أَيْنَ تَذْهَبُ الآنَ؟
+أَحْمَدُ: أَذْهَبُ إِلَى المَكْتَبَةِ لِاسْتِعَارَةِ كِتَابٍ.`
+},
+2: {
+title: "Dialog 2: Fatimah & Sa'id",
+text: `فَاطِمَةُ: أَيْنَ الكِتَابُ يَا سَعِيدُ؟
+سَعِيدٌ: الكِتَابُ عَلَى المَكْتَبِ.
+فَاطِمَةُ: هَلْ عِنْدَكَ قَلَمٌ؟ أُرِيدُ أَنْ أَكْتُبَ دَرْسًا.
+سَعِيدٌ: نَعَمْ، تَفَضَّلْ هَذَا القَلَمُ.
+فَاطِمَةُ: شُكْرًا جَزِيلًا.
+سَعِيدٌ: العَفْوُ.`
+},
+3: {
+title: "Dialog 3: Muhammad & Ibunya",
+text: `الأُمُّ: يَا مُحَمَّدُ، هَلْ شَرِبْتَ الحَلِيبَ الصَّبَاحَ؟
+مُحَمَّدٌ: نَعَمْ يَا أُمِّي، شَرِبْتُ كَأْسًا مِنَ الحَلِيبِ مَعَ الخُبْزِ.
+الأُمُّ: هَلْ ذَهَبْتَ إِلَى المَدْرَسَةِ؟
+مُحَمَّدٌ: نَعَمْ، ذَهَبْتُ مَعَ أَخِي عَلِيٍّ.`
+},
+4: {
+title: "Dialog 4: Pasien & Dokter",
+text: `المَرِيضُ: يَا طَبِيبُ، أَشْعُرُ بِصُدَاعٍ شَدِيدٍ وَحُمَّى.
+الطَّبِيبُ: هَلْ تَأْكُلُ الطَّعَامَ؟
+المَرِيضُ: لَا، لَا أَشْتَهِي الطَّعَامَ.
+الطَّبِيبُ: سَأَكْتُبُ لَكَ الدَّوَاءَ، خُذْهُ بَعْدَ الطَّعَامِ ثَلَاثَ مَرَّاتٍ.`
+},
+5: {
+title: "Dialog 5: Membeli Tiket Kereta",
+text: `الرَّجُلُ: مَتَى يَنْطَلِقُ القِطَارُ إِلَى جَاكَرْتَا؟
+المُوَظَّفُ: يَنْطَلِقُ السَّاعَةَ الثَّامِنَةَ صَبَاحًا.
+الرَّجُلُ: بِكَمْ التَّذْكِرَةُ؟
+المُوَظَّفُ: بِخَمْسِينَ أَلْفَ رُوبِيَّةٍ.`
+},
+6: {
+title: "Dialog 6: Perkenalan Khalid & Umar",
+text: `خَالِدٌ: مَا اسْمُكَ؟
+عُمَرُ: اسْمِي عُمَرُ بْنُ زَيْدٍ.
+خَالِدٌ: مِنْ أَيْنَ أَنْتَ؟
+عُمَرُ: أَنَا مِنْ مِصْرَ، وَأَنْتَ؟
+خَالِدٌ: أَنَا مِنْ إِنْدُونِيسِيَا، مِنْ جَاكَرْتَا.`
+},
+7: {
+title: "Dialog 7: Murid Izin Keluar",
+text: `التِّلْمِيذُ: يَا أُسْتَاذُ، هَلْ يَجُوزُ أَنْ أَخْرُجَ مِنَ الفَصْلِ؟
+الأُسْتَاذُ: إِلَى أَيْنَ تُرِيدُ أَنْ تَخْرُجَ؟
+التِّلْمِيذُ: أُرِيدُ أَنْ أَذْهَبَ إِلَى دَوْرَةِ المِيَاهِ.
+الأُسْتَاذُ: تَفَضَّلْ، وَلَا تَتَأَخَّرْ.`
+},
+8: {
+title: "Dialog 8: Ayah & Anak Shalat Subuh",
+text: `الأَبُ: يَا بُنَيَّ، هَلْ صَلَّيْتَ الفَجْرَ؟
+الِابْنُ: نَعَمْ يَا أَبَتِ، صَلَّيْتُ فِي المَسْجِدِ مَعَ جَارِنَا.
+الأَبُ: أَحْسَنْتَ، المَسْجِدُ قَرِيبٌ مِنْ بَيْتِنَا.
+الِابْنُ: نَعَمْ، نَمْشِي إِلَيْهِ خَمْسَ دَقَائِقَ.`
+},
+9: {
+title: "Dialog 9: Liburan Layla",
+text: `سَارَةُ: أَيْنَ سَتَقْضِينَ العُطْلَةَ يَا لَيْلَى؟
+لَيْلَى: سَأَذْهَبُ إِلَى البَالِي مَعَ عَائِلَتِي.
+سَارَةُ: مَتَى سَتَرْجِعِينَ؟
+لَيْلَى: بَعْدَ أُسْبُوعٍ، سَنَزُورُ الشَّوَاطِئَ هُنَاكَ.`
+},
+10: {
+title: "Dialog 10: Cuaca Hari Ini",
+text: `الأُسْتَاذُ: مَا حَالُ الطَّقْسِ اليَوْمَ؟
+التِّلْمِيذُ: الجَوُّ حَارٌّ جِدًّا يَا أُسْتَاذُ، وَالشَّمْسُ سَاطِعَةٌ.
+الأُسْتَاذُ: هَلْ سَتُمْطُرُ غَدًا؟
+التِّلْمِيذُ: لَا، سَيَكُونُ الجَوُّ صَحْوًا.`
+}
+};
+
+// ============ DATA 150 SOAL ============
+const soalData = [
+// BAGIAN 1: FAHMUL MASMU' (1-50)
+{n:1,s:"Fahmul Masmu'",q:"Siapa yang bertanya tentang kabar di awal dialog?",o:["Ahmad","Guru (Ustadz)","Muhammad","Sa'id"],a:1,hasAudio:true,audioId:1},
+{n:2,s:"Fahmul Masmu'",q:"Ke mana Ahmad akan pergi?",o:["Ke masjid","Ke pasar","Ke perpustakaan","Ke rumah sakit"],a:2,hasAudio:true,audioId:1},
+{n:3,s:"Fahmul Masmu'",q:"Mengapa Ahmad pergi ke perpustakaan?",o:["Membaca majalah","Meminjam buku","Membeli pena","Menemui teman"],a:1,hasAudio:true,audioId:1},
+{n:4,s:"Fahmul Masmu'",q:"Apa arti kata 'بِخَيْرٍ' dalam dialog?",o:["Sedang","Baik","Sakit","Sedih"],a:1,hasAudio:true,audioId:1},
+{n:5,s:"Fahmul Masmu'",q:"Sinonim kata 'يَذْهَبُ' adalah?",o:["يَرْجِعُ (kembali)","يَجْلِسُ (duduk)","يَمْشِي (berjalan)","يَنَامُ (tidur)"],a:2,hasAudio:true,audioId:1},
+{n:6,s:"Fahmul Masmu'",q:"Di mana buku itu berada?",o:["Di atas kursi","Di atas meja","Di dalam tas","Di dalam kelas"],a:1,hasAudio:true,audioId:2},
+{n:7,s:"Fahmul Masmu'",q:"Apa yang ingin dilakukan Fatimah?",o:["Membaca","Menulis pelajaran","Tidur","Makan"],a:1,hasAudio:true,audioId:2},
+{n:8,s:"Fahmul Masmu'",q:"Apa arti 'تَفَضَّلْ'?",o:["Silakan","Terima kasih","Maaf","Sama-sama"],a:0,hasAudio:true,audioId:2},
+{n:9,s:"Fahmul Masmu'",q:"Apa yang diberikan Sa'id kepada Fatimah?",o:["Buku","Meja","Pulpen","Tas"],a:2,hasAudio:true,audioId:2},
+{n:10,s:"Fahmul Masmu'",q:"Bagaimana sifat Sa'id?",o:["Malas","Pelit","Pemurah","Marah"],a:2,hasAudio:true,audioId:2},
+{n:11,s:"Fahmul Masmu'",q:"Apa yang diminum Muhammad di pagi hari?",o:["Teh","Kopi","Susu","Jus"],a:2,hasAudio:true,audioId:3},
+{n:12,s:"Fahmul Masmu'",q:"Muhammad minum susu dengan apa?",o:["Nasi","Roti","Daging","Buah"],a:1,hasAudio:true,audioId:3},
+{n:13,s:"Fahmul Masmu'",q:"Dengan siapa Muhammad pergi ke sekolah?",o:["Ayahnya","Ibunya","Saudaranya","Temannya"],a:2,hasAudio:true,audioId:3},
+{n:14,s:"Fahmul Masmu'",q:"Siapa nama saudara Muhammad?",o:["Sa'id","Ahmad","Ali","Hasan"],a:2,hasAudio:true,audioId:3},
+{n:15,s:"Fahmul Masmu'",q:"Kapan Muhammad minum susu?",o:["Sore","Siang","Pagi","Malam"],a:2,hasAudio:true,audioId:3},
+{n:16,s:"Fahmul Masmu'",q:"Apa yang dirasakan pasien?",o:["Sakit kepala dan demam","Lapar","Mengantuk","Senang"],a:0,hasAudio:true,audioId:4},
+{n:17,s:"Fahmul Masmu'",q:"Apakah pasien makan?",o:["Ya","Tidak","Kadang-kadang","Banyak"],a:1,hasAudio:true,audioId:4},
+{n:18,s:"Fahmul Masmu'",q:"Apa yang akan dilakukan dokter?",o:["Menulis resep obat","Memberi makanan","Menidurkan pasien","Pulang ke rumah"],a:0,hasAudio:true,audioId:4},
+{n:19,s:"Fahmul Masmu'",q:"Kapan pasien minum obat?",o:["Sebelum makan","Setelah makan","Sebelum tidur","Setelah tidur"],a:1,hasAudio:true,audioId:4},
+{n:20,s:"Fahmul Masmu'",q:"Berapa kali pasien minum obat?",o:["Sekali","Dua kali","Tiga kali","Empat kali"],a:2,hasAudio:true,audioId:4},
+{n:21,s:"Fahmul Masmu'",q:"Ke mana pria itu akan pergi?",o:["Surabaya","Jakarta","Bandung","Medan"],a:1,hasAudio:true,audioId:5},
+{n:22,s:"Fahmul Masmu'",q:"Kapan kereta berangkat?",o:["Jam 7","Jam 8","Jam 9","Jam 10"],a:1,hasAudio:true,audioId:5},
+{n:23,s:"Fahmul Masmu'",q:"Berapa harga tiket?",o:["30 ribu","40 ribu","50 ribu","60 ribu"],a:2,hasAudio:true,audioId:5},
+{n:24,s:"Fahmul Masmu'",q:"Apa arti 'يَنْطَلِقُ'?",o:["Berangkat","Tiba","Berhenti","Kembali"],a:0,hasAudio:true,audioId:5},
+{n:25,s:"Fahmul Masmu'",q:"Di mana dialog ini terjadi?",o:["Bandara","Stasiun","Pelabuhan","Kantor"],a:1,hasAudio:true,audioId:5},
+{n:26,s:"Fahmul Masmu'",q:"Siapa nama teman Khalid?",o:["Ahmad","Umar","Sa'id","Ali"],a:1,hasAudio:true,audioId:6},
+{n:27,s:"Fahmul Masmu'",q:"Dari mana Umar?",o:["Indonesia","Mesir","Saudi","Yaman"],a:1,hasAudio:true,audioId:6},
+{n:28,s:"Fahmul Masmu'",q:"Dari mana Khalid?",o:["Jakarta","Kairo","Mekah","Madinah"],a:0,hasAudio:true,audioId:6},
+{n:29,s:"Fahmul Masmu'",q:"Apa arti 'ابْنُ'?",o:["Anak perempuan","Anak laki-laki","Ayah","Ibu"],a:1,hasAudio:true,audioId:6},
+{n:30,s:"Fahmul Masmu'",q:"Apa arti 'مِنْ أَيْنَ'?",o:["Siapa","Kapan","Dari mana","Berapa"],a:2,hasAudio:true,audioId:6},
+{n:31,s:"Fahmul Masmu'",q:"Siapa yang minta izin keluar?",o:["Guru","Murid","Kepala sekolah","Penjaga"],a:1,hasAudio:true,audioId:7},
+{n:32,s:"Fahmul Masmu'",q:"Ke mana murid ingin pergi?",o:["Perpustakaan","Kamar kecil","Kantin","Rumah"],a:1,hasAudio:true,audioId:7},
+{n:33,s:"Fahmul Masmu'",q:"Apa nasihat guru?",o:["Membaca","Jangan terlambat","Menulis","Tidur"],a:1,hasAudio:true,audioId:7},
+{n:34,s:"Fahmul Masmu'",q:"Apa arti 'يَجُوزُ'?",o:["Boleh","Tidak boleh","Harus","Jangan"],a:0,hasAudio:true,audioId:7},
+{n:35,s:"Fahmul Masmu'",q:"Sinonim 'يَتَأَخَّرْ'?",o:["Cepat","Terlambat/Lambat","Rajin","Malas"],a:1,hasAudio:true,audioId:7},
+{n:36,s:"Fahmul Masmu'",q:"Apa yang dilakukan anak?",o:["Puasa","Shalat subuh","Membaca Quran","Tidur"],a:1,hasAudio:true,audioId:8},
+{n:37,s:"Fahmul Masmu'",q:"Di mana anak shalat?",o:["Rumah","Sekolah","Masjid","Taman"],a:2,hasAudio:true,audioId:8},
+{n:38,s:"Fahmul Masmu'",q:"Dengan siapa anak shalat?",o:["Ayahnya","Ibunya","Tetangganya","Temannya"],a:2,hasAudio:true,audioId:8},
+{n:39,s:"Fahmul Masmu'",q:"Berapa lama berjalan ke masjid?",o:["10 menit","5 menit","15 menit","30 menit"],a:1,hasAudio:true,audioId:8},
+{n:40,s:"Fahmul Masmu'",q:"Apa arti 'أَحْسَنْتَ'?",o:["Kamu pintar","Kamu bagus/bagus sekali","Kamu rajin","Kamu cepat"],a:1,hasAudio:true,audioId:8},
+{n:41,s:"Fahmul Masmu'",q:"Di mana Layla akan habiskan liburan?",o:["Jakarta","Bali","Yogya","Bandung"],a:1,hasAudio:true,audioId:9},
+{n:42,s:"Fahmul Masmu'",q:"Dengan siapa Layla pergi?",o:["Teman-temannya","Keluarganya","Gurunya","Sendiri"],a:1,hasAudio:true,audioId:9},
+{n:43,s:"Fahmul Masmu'",q:"Kapan Layla kembali?",o:["Setelah sehari","Setelah seminggu","Setelah sebulan","Setelah setahun"],a:1,hasAudio:true,audioId:9},
+{n:44,s:"Fahmul Masmu'",q:"Apa yang akan dilakukan Layla di Bali?",o:["Kunjungi museum","Kunjungi pantai","Kunjungi gunung","Kunjungi desa"],a:1,hasAudio:true,audioId:9},
+{n:45,s:"Fahmul Masmu'",q:"Apa arti 'العُطْلَةَ'?",o:["Libur","Belajar","Kerja","Tidur"],a:0,hasAudio:true,audioId:9},
+{n:46,s:"Fahmul Masmu'",q:"Bagaimana cuaca hari ini?",o:["Dingin","Panas","Hujan","Berawan"],a:1,hasAudio:true,audioId:10},
+{n:47,s:"Fahmul Masmu'",q:"Bagaimana matahari?",o:["Berawan","Terang/Cerah","Tersembunyi","Gelap"],a:1,hasAudio:true,audioId:10},
+{n:48,s:"Fahmul Masmu'",q:"Apakah besok hujan?",o:["Ya","Tidak","Mungkin","Tidak tahu"],a:1,hasAudio:true,audioId:10},
+{n:49,s:"Fahmul Masmu'",q:"Apa arti 'صَحْوًا'?",o:["Hujan","Cerah","Berawan","Berangin"],a:1,hasAudio:true,audioId:10},
+{n:50,s:"Fahmul Masmu'",q:"Siapa yang bertanya tentang cuaca?",o:["Murid","Guru","Kepala sekolah","Penjaga"],a:1,hasAudio:true,audioId:10},
+
+// BAGIAN 2: FAHMUL TARAKIB (51-90)
+{n:51,s:"Fahmul Tarakib",q:"Kata 'يَدْرُسُ' adalah:",o:["Isim","Fi'il Madhi","Fi'il Mudhari'","Harf"],a:2},
+{n:52,s:"Fahmul Tarakib",q:"Jamak dari kata 'كِتَابٌ' adalah:",o:["كُتُبٌ","كَاتِبٌ","مَكْتَبٌ","كِتَابَاتٌ"],a:0},
+{n:53,s:"Fahmul Tarakib",q:"Dalam 'الطَّالِبُ مُجْتَهِدٌ', kata 'مُجْتَهِدٌ' adalah:",o:["Mubtada'","Khabar","Fi'il","Maf'ul"],a:1},
+{n:54,s:"Fahmul Tarakib",q:"Dalam 'كَانَ الطَّقْسُ بَارِدًا', 'بَارِدًا' manshub karena sebagai:",o:["Isim Kaana","Khabar Kaana","Maf'ul Bih","Fa'il"],a:1},
+{n:55,s:"Fahmul Tarakib",q:"Dalam 'إِنَّ اللَّهَ غَفُورٌ', 'غَفُورٌ' marfu' karena sebagai:",o:["Isim Inna","Khabar Inna","Fi'il","Harf"],a:1},
+{n:56,s:"Fahmul Tarakib",q:"Dalam 'شَرِبَ الطِّفْلُ الحَلِيبَ', Fa'il adalah:",o:["شَرِبَ","الطِّفْلُ","الحَلِيبَ","الطِّفْلُ الحَلِيبَ"],a:1},
+{n:57,s:"Fahmul Tarakib",q:"Dalam 'رَأَيْتُ مُحَمَّدًا', 'مُحَمَّدًا' adalah:",o:["Fa'il","Maf'ul Bih","Mubtada'","Khabar"],a:1},
+{n:58,s:"Fahmul Tarakib",q:"'هَذَا كِتَابٌ' - 'هَذَا' untuk mufrad:",o:["Muannats","Mudzakkar","Jamak","Mutsanna"],a:1},
+{n:59,s:"Fahmul Tarakib",q:"'هَاتَانِ طَالِبَتَانِ' - 'هَاتَانِ' untuk mutsanna:",o:["Mudzakkar","Muannats","Jamak","Mufrad"],a:1},
+{n:60,s:"Fahmul Tarakib",q:"'أَنْتُمْ مَاهِرُونَ' - 'أَنْتُمْ' adalah dhamir untuk:",o:["Orang ketiga mufrad","Orang ketiga mutsanna","Orang ketiga jamak mudzakkar","Orang ketiga jamak muannats"],a:2},
+{n:61,s:"Fahmul Tarakib",q:"Dalam 'ذَهَبْتُ إِلَى المَدْرَسَةِ', 'المَدْرَسَةِ' majrur dengan huruf jar:",o:["مِنْ","إِلَى","فِي","عَلَى"],a:2},
+{n:62,s:"Fahmul Tarakib",q:"'وَقَفَ الطَّالِبُ أَمَامَ الفَصْلِ' - 'أَمَامَ' adalah zhorof:",o:["Zaman (waktu)","Makan (tempat)","Hal","Sebab"],a:1},
+{n:63,s:"Fahmul Tarakib",q:"'جِئْتُ صَبَاحًا' - 'صَبَاحًا' adalah zhorof:",o:["Zaman (waktu)","Makan (tempat)","Hal","Sebab"],a:0},
+{n:64,s:"Fahmul Tarakib",q:"'مَنْ هُوَ؟' - 'مَنْ' untuk istifham tentang:",o:["Orang berakal","Bukan berakal","Waktu","Tempat"],a:0},
+{n:65,s:"Fahmul Tarakib",q:"'مَتَى سَتَذْهَبُ؟' - 'مَتَى' untuk istifham tentang:",o:["Orang berakal","Bukan berakal","Waktu","Tempat"],a:2},
+{n:66,s:"Fahmul Tarakib",q:"'كَيْفَ حَالُكَ؟' - 'كَيْفَ' untuk istifham tentang:",o:["Keadaan","Sebab","Jumlah","Tempat"],a:0},
+{n:67,s:"Fahmul Tarakib",q:"'أَيْنَ الكِتَابُ؟' - 'أَيْنَ' untuk istifham tentang:",o:["Waktu","Tempat","Orang berakal","Keadaan"],a:1},
+{n:68,s:"Fahmul Tarakib",q:"'كَمْ كِتَابًا عِنْدَكَ؟' - 'كَمْ' untuk istifham tentang:",o:["Waktu","Tempat","Jumlah","Keadaan"],a:2},
+{n:69,s:"Fahmul Tarakib",q:"'لِمَاذَا تَأَخَّرْتَ؟' - 'لِمَاذَا' untuk istifham tentang:",o:["Sebab","Tempat","Waktu","Keadaan"],a:0},
+{n:70,s:"Fahmul Tarakib",q:"'هَلْ ذَهَبْتَ؟' - 'هَل' untuk istifham tentang:",o:["Pembenaran (ya/tidak)","Penyangkalan","Sebab","Tempat"],a:0},
+{n:71,s:"Fahmul Tarakib",q:"'لَيْسَ الطَّالِبُ كَسُولًا' - 'لَيْسَ' dari saudara:",o:["Kaana","Inna","Kaana dan Inna","Laa"],a:0},
+{n:72,s:"Fahmul Tarakib",q:"'لَعَلَّ الامْتِحَانَ سَهْلٌ' - 'لَعَلَّ' untuk tarajji, dari saudara:",o:["Kaana","Inna","Zhanna","Kaada"],a:1},
+{n:73,s:"Fahmul Tarakib",q:"'أَصْبَحَ الجَوُّ صَحْوًا' - 'أَصْبَحَ' dari saudara:",o:["Kaana","Inna","Zhanna","Kaada"],a:0},
+{n:74,s:"Fahmul Tarakib",q:"'كَادَ الطَّالِبُ أَنْ يَسْقُطَ' - 'كَادَ' untuk taqrib, dari saudara:",o:["Kaana","Inna","Zhanna","Laisa"],a:2},
+{n:75,s:"Fahmul Tarakib",q:"'لَكِنَّ مُحَمَّدًا مَرِيضٌ' - 'لَكِنَّ' dari saudara:",o:["Kaana","Inna","Zhanna","Kaada"],a:1},
+{n:76,s:"Fahmul Tarakib",q:"Dalam 'يُدْرُسُ الطُّلَّابُ فِي الفَصْلِ', Fa'il adalah:",o:["يُدْرُسُ","الطُّلَّابُ","الفَصْلِ","فِي"],a:1},
+{n:77,s:"Fahmul Tarakib",q:"Dalam 'كَتَبَ الطَّالِبُ الدَّرْسَ', Maf'ul Bih adalah:",o:["كَتَبَ","الطَّالِبُ","الدَّرْسَ","الدَّرْسُ"],a:2},
+{n:78,s:"Fahmul Tarakib",q:"Dalam 'سَمِعْتُ خَبَرًا سَعِيدًا', 'سَعِيدًا' adalah shifat untuk:",o:["خَبَرًا","سَمِعْتُ","الطَّالِبُ","الفَصْلُ"],a:0},
+{n:79,s:"Fahmul Tarakib",q:"'المُدَرِّسَةُ مَاهِرَةٌ' - mufrad muannats karena ada:",o:["Ta' marbuthah","Alif","Ya'","Nun"],a:0},
+{n:80,s:"Fahmul Tarakib",q:"'المُعَلِّمُونَ دَاخِلُ الفَصْلِ' - jamak mudzakkar salim karena ada:",o:["Ta' marbuthah","Alif","Waw dan Nun","Ya dan Nun"],a:2},
+{n:81,s:"Fahmul Tarakib",q:"'رَأَيْتُ المُعَلِّمَاتِ' - jamak muannats salim karena ada:",o:["Ta' marbuthah","Alif dan Ta'","Waw dan Nun","Ya dan Nun"],a:1},
+{n:82,s:"Fahmul Tarakib",q:"Dalam 'هَذَا طَالِبٌ مُؤَدَّبٌ', 'مُؤَدَّبٌ' adalah:",o:["Mubtada'","Khabar","Shifat (kata sifat)","Mausuf"],a:2},
+{n:83,s:"Fahmul Tarakib",q:"Dalam 'اشْتَرَيْتُ ثَوْبًا جَدِيدًا', 'جَدِيدًا' (shifat) adalah:",o:["Marfu'","Manshub","Majrur","Mabni"],a:1},
+{n:84,s:"Fahmul Tarakib",q:"Dalam 'مَرَرْتُ بِطَالِبٍ مُجْتَهِدٍ', 'مُجْتَهِدٍ' (shifat) adalah:",o:["Marfu'","Manshub","Majrur","Mabni"],a:2},
+{n:85,s:"Fahmul Tarakib",q:"'لَنْ يَفْشَلَ المُجْتَهِدُ' - 'لَنْ' harf untuk:",o:["Mustaqbal","Nafi (peniadaan masa depan)","Thalab","Syarth"],a:1},
+{n:86,s:"Fahmul Tarakib",q:"'لَمْ يَذْهَبْ الكَسَلَانُ' - 'لَمْ' harf untuk:",o:["Mustaqbal","Nafi (peniadaan masa lampau)","Thalab","Syarth"],a:1},
+{n:87,s:"Fahmul Tarakib",q:"'سَوْفَ أَدْرُسُ جَادًّا' - 'سَوْفَ' harf untuk:",o:["Mustaqbal ba'id (masa depan jauh)","Mustaqbal qarib","Madhi","Hal"],a:0},
+{n:88,s:"Fahmul Tarakib",q:"'سَيَنْجَحُ المُجْتَهِدُ' - 'سَ' harf untuk:",o:["Mustaqbal ba'id","Mustaqbal qarib (masa depan dekat)","Madhi","Hal"],a:1},
+{n:89,s:"Fahmul Tarakib",q:"'لَا تَكْسَلْ أَيُّهَا الطَّالِبُ' - 'لَا' adalah harf:",o:["Nahyi (larangan)","Nafi","Istifham","Jazm"],a:0},
+{n:90,s:"Fahmul Tarakib",q:"Jawaban yang benar untuk 'هَلْ أَنْتَ طَالِبٌ؟':",o:["نَعَمْ، أَنَا طَالِبٌ","نَعَمْ، هُوَ طَالِبٌ","نَعَمْ، هِيَ طَالِبَةٌ","نَعَمْ، نَحْنُ طُلَّابٌ"],a:0},
+
+// BAGIAN 3: FAHMUL MAQRU' (91-150)
+{n:91,s:"Fahmul Maqru'",q:"Baca teks: Apa dasar kemajuan bangsa?",reading:"التَّعْلِيمُ أَسَاسُ تَقَدُّمِ الأُمَمِ، وَبِهِ تَرْتَقِي الشُّعُوبُ. تَهْتَمُّ إِنْدُونِيسِيَا بِالتَّعْلِيمِ جِدًّا، فَتَبْنِي المَدَارِسَ وَالجَامِعَاتِ فِي كُلِّ المَنَاطِقِ.",o:["Ekonomi","Pendidikan","Militer","Politik"],a:1},
+{n:92,s:"Fahmul Maqru'",q:"Apa yang dibangun Indonesia?",reading:"تَهْتَمُّ إِنْدُونِيسِيَا بِالتَّعْلِيمِ جِدًّا، فَتَبْنِي المَدَارِسَ وَالجَامِعَاتِ فِي كُلِّ المَنَاطِقِ.",o:["Pabrik","Sekolah dan universitas","Rumah sakit","Jalan"],a:1},
+{n:93,s:"Fahmul Maqru'",q:"Di mana Indonesia membangun sekolah?",reading:"فَتَبْنِي المَدَارِسَ وَالجَامِعَاتِ فِي كُلِّ المَنَاطِقِ.",o:["Hanya di kota","Hanya di desa","Di semua wilayah","Di luar negeri"],a:2},
+{n:94,s:"Fahmul Maqru'",q:"Apa yang dipelajari siswa?",reading:"يَتَعَلَّمُ الطُّلَّابُ فِي المَدَارِسِ العُلُومَ وَالمَعَارِفَ.",o:["Permainan","Ilmu dan pengetahuan","Memasak","Perjalanan"],a:1},
+{n:95,s:"Fahmul Maqru'",q:"Mengapa siswa belajar?",reading:"وَيَتَخَرَّجُونَ لِيَخْدِمُوا الوَطَنَ.",o:["Untuk traveling","Untuk mengabdi tanah air","Untuk bernyanyi","Untuk bermain"],a:1},
+{n:96,s:"Fahmul Maqru'",q:"Sinonim 'تَقَدُّمِ':",reading:"التَّعْلِيمُ أَسَاسُ تَقَدُّمِ الأُمَمِ",o:["Mundur","Maju/Perkembangan","Jatuh","Malas"],a:1},
+{n:97,s:"Fahmul Maqru'",q:"Sinonim 'يَهْتَمُّ':",reading:"تَهْتَمُّ إِنْدُونِيسِيَا بِالتَّعْلِيمِ جِدًّا",o:["Mengabaikan","Memperhatikan/Peduli","Tidur","Bermain"],a:1},
+{n:98,s:"Fahmul Maqru'",q:"Antonim 'تَرْتَقِي':",reading:"وَبِهِ تَرْتَقِي الشُّعُوبُ",o:["Terangkat","Turun","Berdiri","Duduk"],a:1},
+{n:99,s:"Fahmul Maqru'",q:"Jamak dari 'الطَّالِبُ' yang benar:",reading:"يَتَعَلَّمُ الطُّلَّابُ",o:["طلاب","طالبون","طالبان","Semua bisa benar tergantung konteks"],a:3},
+{n:100,s:"Fahmul Maqru'",q:"Siapa yang mengabdi tanah air setelah lulus?",reading:"وَيَتَخَرَّجُونَ لِيَخْدِمُوا الوَطَنَ",o:["Guru","Dokter","Siswa","Semua profesional"],a:3},
+{n:101,s:"Fahmul Maqru'",q:"Apa perumpamaan kesehatan dalam teks?",reading:"الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الأَصِحَّاءِ لَا يَرَاهُ إِلَّا المَرْضَى",o:["Harta","Mahkota","Buku","Rumah"],a:1},
+{n:102,s:"Fahmul Maqru'",q:"Siapa yang melihat mahkota (kesehatan)?",reading:"لَا يَرَاهُ إِلَّا المَرْضَى",o:["Orang sehat","Orang sakit","Orang kaya","Orang miskin"],a:1},
+{n:103,s:"Fahmul Maqru'",q:"Apa yang harus kita makan?",reading:"يَجِبُ أَنْ نَأْكُلَ الطَّعَامَ الصِّحِّيَّ",o:["Makanan sehat","Makanan cepat saji","Makanan pedas","Makanan dingin"],a:0},
+{n:104,s:"Fahmul Maqru'",q:"Apa yang harus kita minum?",reading:"وَنَشْرَبَ المَاءَ النَّظِيفَ",o:["Jus","Air bersih","Susu","Teh"],a:1},
+{n:105,s:"Fahmul Maqru'",q:"Berapa jam kita harus tidur?",reading:"يَجِبُ أَنْ نَنَامَ ثَمَانِيَ سَاعَاتٍ لَيْلًا",o:["6 jam","7 jam","8 jam","9 jam"],a:2},
+{n:106,s:"Fahmul Maqru'",q:"Kapan kita berolahraga?",reading:"وَنَمَارِسَ الرِّيَاضَةَ كُلَّ يَوْمٍ",o:["Setiap bulan","Setiap minggu","Setiap hari","Setiap tahun"],a:2},
+{n:107,s:"Fahmul Maqru'",q:"Sinonim 'المُحَافَظَةِ':",reading:"لِلْمُحَافَظَةِ عَلَى الصِّحَّةِ",o:["Kelalaian","Menjaga dan merawat","Meninggalkan","Melupakan"],a:1},
+{n:108,s:"Fahmul Maqru'",q:"Antonim 'الصِّحِّيِّ':",reading:"الطَّعَامَ الصِّحِّيَّ",o:["Bagus","Tidak sehat/Berbahaya","Bersih","Lezat"],a:1},
+{n:109,s:"Fahmul Maqru'",q:"Siapa orang sakit menurut teks?",reading:"لَا يَرَاهُ إِلَّا المَرْضَى",o:["Yang melihat mahkota","Yang tidak melihat mahkota","Yang punya harta","Yang punya rumah"],a:1},
+{n:110,s:"Fahmul Maqru'",q:"Ide pokok teks tentang kesehatan:",reading:"الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الأَصِحَّاءِ...",o:["Pentingnya harta","Pentingnya kesehatan","Pentingnya tidur","Pentingnya makanan"],a:1},
+{n:111,s:"Fahmul Maqru'",q:"Siapa Nabi Muhammad SAW?",reading:"بَعَثَ اللَّهُ النَّبِيَّ مُحَمَّدًا صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ رَحْمَةً لِلْعَالَمِينَ",o:["Nabi untuk Indonesia","Rahmat bagi semesta alam","Raja Mekah","Pedagang Madinah"],a:1},
+{n:112,s:"Fahmul Maqru'",q:"Di mana Nabi lahir?",reading:"وُلِدَ فِي مَكَّةَ عَامَ الفِيلِ",o:["Madinah","Mekah","Thaif","Hira"],a:1},
+{n:113,s:"Fahmul Maqru'",q:"Kapan Nabi lahir?",reading:"وُلِدَ فِي مَكَّةَ عَامَ الفِيلِ",o:["Tahun Gajah","Tahun Kesedihan","Tahun Delegasi","Tahun Penaklukan"],a:0},
+{n:114,s:"Fahmul Maqru'",q:"Di mana wahyu pertama turun?",reading:"وَنَزَلَ عَلَيْهِ الوَحْيُ فِي غَارِ حِرَاءٍ",o:["Mekah","Madinah","Gua Hira","Masjid"],a:2},
+{n:115,s:"Fahmul Maqru'",q:"Dengan siapa Nabi hijrah?",reading:"هَاجَرَ إِلَى المَدِينَةِ مَعَ صَاحِبِهِ أَبِي بَكْرٍ الصِّدِّيقِ",o:["Umar","Utsman","Ali","Abu Bakar"],a:3},
+{n:116,s:"Fahmul Maqru'",q:"Apa yang Nabi dirikan di Madinah?",reading:"أَسَّسَ المَسْجِدَ النَّبَوِيَّ",o:["Pasar","Masjid Nabawi","Istana","Sekolah"],a:1},
+{n:117,s:"Fahmul Maqru'",q:"Siapa Muhajirin?",reading:"آخَى بَيْنَ المُهَاجِرِينَ وَالأَنْصَارِ",o:["Penduduk Madinah","Penduduk Mekah yang hijrah","Penduduk Thaif","Penduduk Khaybar"],a:1},
+{n:118,s:"Fahmul Maqru'",q:"Siapa Anshar?",reading:"آخَى بَيْنَ المُهَاجِرِينَ وَالأَنْصَارِ",o:["Penduduk Mekah","Penduduk Madinah yang menolong","Penduduk Thaif","Penduduk Khaybar"],a:1},
+{n:119,s:"Fahmul Maqru'",q:"Sinonim 'بَعَثَ':",reading:"بَعَثَ اللَّهُ النَّبِيَّ",o:["Mengutus","Mengambil","Meninggalkan","Melupakan"],a:0},
+{n:120,s:"Fahmul Maqru'",q:"Sinonim 'هَاجَرَ':",reading:"هَاجَرَ إِلَى المَدِينَةِ",o:["Tinggal","Pindah/Hijrah","Berperang","Berdamai"],a:1},
+{n:121,s:"Fahmul Maqru'",q:"Apa yang dibuat lingkungan bersih?",reading:"البِيئَةُ النَّظِيفَةُ تَجْعَلُ الحَيَاةَ جَمِيلَةً",o:["Hidup jelek","Hidup indah","Hidup sulit","Hidup singkat"],a:1},
+{n:122,s:"Fahmul Maqru'",q:"Di mana kita harus menjaga kebersihan?",reading:"يَجِبُ عَلَيْنَا أَنْ نُحَافِظَ عَلَى النَّظَافَةِ فِي البُيُوتِ وَالمَدَارِسِ وَالشَّوَارِعِ",o:["Hanya di rumah","Hanya di sekolah","Di semua tempat (rumah, sekolah, jalan)","Hanya di jalan"],a:2},
+{n:123,s:"Fahmul Maqru'",q:"Di mana kita TIDAK boleh membuang sampah?",reading:"لَا نُلْقِي النُّفَايَاتِ فِي الأَنْهَارِ وَلَا فِي الطُّرُقَاتِ",o:["Di sungai dan jalan","Di tempat sampah","Di taman","Di rumah"],a:0},
+{n:124,s:"Fahmul Maqru'",q:"Mengapa kita menanam pohon?",reading:"نَزْرَعُ الأَشْجَارَ لِنَحْصُلَ عَلَى هَوَاءٍ نَقِيٍّ",o:["Untuk teduh","Untuk udara bersih","Untuk buah","Untuk keindahan"],a:1},
+{n:125,s:"Fahmul Maqru'",q:"Apa yang kita jaga dari polusi?",reading:"وَنَحْفَظُ عَلَى المِيَاهِ مِنَ التَّلَوُّثِ",o:["Udara","Air","Tanah","Api"],a:1},
+{n:126,s:"Fahmul Maqru'",q:"Sinonim 'النُّفَايَاتِ':",reading:"لَا نُلْقِي النُّفَايَاتِ",o:["Makanan","Sampah","Air","Udara"],a:1},
+{n:127,s:"Fahmul Maqru'",q:"Antonim 'نَظِيفَةُ':",reading:"البِيئَةُ النَّظِيفَةُ",o:["Indah","Kotor","Besar","Kecil"],a:1},
+{n:128,s:"Fahmul Maqru'",q:"Jamak dari 'الشَّارِعِ':",reading:"وَالشَّوَارِعِ",o:["شوارع","شارعون","شارعان","شاريع"],a:0},
+{n:129,s:"Fahmul Maqru'",q:"Bentuk jamak dari 'نُفَايَاتِ' adalah:",reading:"النُّفَايَاتِ",o:["نفاية","نفايات (sudah jamak)","نفى","نافية"],a:1},
+{n:130,s:"Fahmul Maqru'",q:"Ide pokok teks lingkungan:",reading:"البِيئَةُ النَّظِيفَةُ تَجْعَلُ الحَيَاةَ جَمِيلَةً...",o:["Pentingnya makanan","Pentingnya lingkungan bersih","Pentingnya air","Pentingnya pohon"],a:1},
+{n:131,s:"Fahmul Maqru'",q:"Apa yang menjadi HP pintar sekarang?",reading:"الهَاتِفُ الذَّكِيُّ أَصْبَحَ ضَرُورِيًّا فِي حَيَاتِنَا",o:["Berbahaya","Penting/Perlu","Murah","Kuno"],a:1},
+{n:132,s:"Fahmul Maqru'",q:"Mengapa kita menggunakan HP?",reading:"نَسْتَخْدِمُهُ لِلاتِّصَالِ بِالْآخَرِينَ",o:["Untuk komunikasi","Untuk membaca","Untuk menulis","Untuk tidur"],a:0},
+{n:133,s:"Fahmul Maqru'",q:"Apa yang kita baca di HP?",reading:"وَقِرَاءَةِ الأَخْبَارِ",o:["Buku","Berita","Pelajaran","Hanya pesan"],a:1},
+{n:134,s:"Fahmul Maqru'",q:"Kapan HP menjadi berbahaya?",reading:"لَكِنَّهُ قَدْ يَكُونُ ضَارًّا إِذَا أَسْرَفْنَا فِي اسْتِخْدَامِهِ",o:["Saat digunakan","Saat berlebihan","Saat ditinggalkan","Saat dibeli"],a:1},
+{n:135,s:"Fahmul Maqru'",q:"Apa yang harus kita lakukan dengan HP?",reading:"يَجِبُ أَنْ نَسْتَخْدِمَهُ فِيمَا يَنْفَعُ",o:["Gunakan untuk yang bermanfaat","Tinggalkan belajar","Bermain dengannya","Tidur di atasnya"],a:0},
+{n:136,s:"Fahmul Maqru'",q:"Sinonim 'ذَكِيُّ':",reading:"الهَاتِفُ الذَّكِيُّ",o:["Bodoh","Pintar/Cerdas","Besar","Kecil"],a:1},
+{n:137,s:"Fahmul Maqru'",q:"Antonim 'ضَرُورِيًّا':",reading:"ضَرُورِيًّا فِي حَيَاتِنَا",o:["Penting","Tidak penting","Perlu","Bermanfaat"],a:1},
+{n:138,s:"Fahmul Maqru'",q:"Antonim 'ضَارًّا':",reading:"قَدْ يَكُونُ ضَارًّا",o:["Merugikan","Bermanfaat","Buruk","Jelek"],a:1},
+{n:139,s:"Fahmul Maqru'",q:"Jamak dari 'هَاتِفٌ':",reading:"الهَاتِفُ الذَّكِيُّ",o:["هواتف","هاتفون","هاتفان","هاتفين"],a:0},
+{n:140,s:"Fahmul Maqru'",q:"Ide pokok teks HP:",reading:"الهَاتِفُ الذَّكِيُّ أَصْبَحَ ضَرُورِيًّا...",o:["Bahaya HP","Hanya manfaat HP","Penggunaan HP dengan bijak","Membeli HP"],a:2},
+{n:141,s:"Fahmul Maqru'",q:"Siapa Imam Syafi'i?",reading:"الإِمَامُ الشَّافِعِيُّ رَحِمَهُ اللَّهُ عَظِيمٌ مِنْ عُلَمَاءِ المُسْلِمِينَ",o:["Raja","Ulama besar","Pedagang","Dokter"],a:1},
+{n:142,s:"Fahmul Maqru'",q:"Di mana Imam Syafi'i lahir?",reading:"وُلِدَ فِي غَزَّةَ عَامَ 150 هِجْرِيَّةٍ",o:["Mekah","Gaza","Baghdad","Mesir"],a:1},
+{n:143,s:"Fahmul Maqru'",q:"Kapan beliau lahir?",reading:"وُلِدَ فِي غَزَّةَ عَامَ 150 هِجْرِيَّةٍ",o:["100 H","150 H","200 H","250 H"],a:1},
+{n:144,s:"Fahmul Maqru'",q:"Bagaimana beliau tumbuh?",reading:"وَنَشَأَ يَتِيمًا",o:["Kaya","Yatim","Kuat","Lemah"],a:1},
+{n:145,s:"Fahmul Maqru'",q:"Ke mana beliau bepergian untuk menuntut ilmu?",reading:"رَحَلَ إِلَى بَغْدَادَ وَمِصْرَ لِيَطْلُبَ العِلْمَ",o:["Mekah","Baghdad dan Mesir","Syam","Yaman"],a:1},
+{n:146,s:"Fahmul Maqru'",q:"Mengapa beliau bepergian?",reading:"لِيَطْلُبَ العِلْمَ",o:["Berdagang","Menuntut ilmu","Wisata","Berperang"],a:1},
+{n:147,s:"Fahmul Maqru'",q:"Dalam ilmu apa beliau menjadi imam?",reading:"أَصْبَحَ إِمَامًا فِي الفِقْهِ",o:["Kedokteran","Fiqh","Teknik","Astronomi"],a:1},
+{n:148,s:"Fahmul Maqru'",q:"Apa yang beliau dirikan?",reading:"وَأَسَّسَ المَذْهَبَ الشَّافِعِيَّ",o:["Sekolah","Mazhab Syafi'i","Masjid","Rumah sakit"],a:1},
+{n:149,s:"Fahmul Maqru'",q:"Apa yang beliau tulis?",reading:"كَتَبَ كَثِيرًا مِنَ الكُتُبِ",o:["Puisi","Buku-buku","Surat","Khutbah"],a:1},
+{n:150,s:"Fahmul Maqru'",q:"Ide pokok teks Imam Syafi'i:",reading:"الإِمَامُ الشَّافِعِيُّ رَحِمَهُ اللَّهُ...",o:["Kehidupan Imam Syafi'i","Mazhab Syafi'i","Ilmu di Baghdad","Perjalanan ke Mesir"],a:0}
+];
+
+// ============ STATE ============
+let currentQ = 0;
+let answers = new Array(150).fill(null);
+let timerInterval = null;
+let timeLeft = 115 * 60;
+let userData = {};
+
+// ============ FUNGSI UTAMA ============
+function mulaiTest(){
+const nama = document.getElementById('nama').value.trim();
+const nim = document.getElementById('nim').value.trim();
+if(!nama || !nim){
+alert('Mohon isi Nama dan NIM!');
+return;
+}
+if(!checkTTS()){
+if(!confirm('Browser tidak mendukung TTS. Audio tidak akan bersuara. Lanjutkan?')) return;
+}
+userData = {
+nama: nama,
+nim: nim,
+kelas: document.getElementById('kelas').value || '-',
+dosen: document.getElementById('dosen').value || '-',
+mulai: new Date().toISOString()
+};
+document.getElementById('infoNama').textContent = nama;
+document.getElementById('loginSection').style.display = 'none';
+document.getElementById('testSection').style.display = 'block';
+buildQuestionNav();
+renderQuestion();
+startTimer();
+loadSavedAnswers();
+}
+
+function startTimer(){
+timerInterval = setInterval(()=>{
+timeLeft--;
+if(timeLeft <= 0){
+clearInterval(timerInterval);
+alert('⏰ Waktu habis! Jawaban akan dikirim otomatis.');
+submitTest();
+return;
+}
+const m = Math.floor(timeLeft/60);
+const s = timeLeft%60;
+const timerEl = document.getElementById('timer');
+timerEl.textContent = `${String(m).padStart(3,'0')}:${String(s).padStart(2,'0')}`;
+timerEl.className = 'timer';
+if(timeLeft < 300) timerEl.classList.add('warning');
+if(timeLeft < 60) timerEl.classList.add('danger');
+},1000);
+}
+
+function buildQuestionNav(){
+const nav = document.getElementById('questionNav');
+nav.innerHTML = '';
+for(let i=0;i<150;i++){
+const btn = document.createElement('button');
+btn.className = 'q-nav-btn';
+btn.textContent = i+1;
+btn.onclick = ()=>{currentQ=i;renderQuestion()};
+nav.appendChild(btn);
+}
+}
+
+function renderQuestion(){
+stopSpeaking();
+const q = soalData[currentQ];
+const container = document.getElementById('questionContent');
+let sectionTitle = '';
+if(currentQ === 0) sectionTitle = '<div class="section-title"><h2>🎧 Bagian 1: Fahmul Masmu\'</h2><p>50 Soal - Pemahaman Mendengar</p></div>';
+else if(currentQ === 50) sectionTitle = '<div class="section-title"><h2>📖 Bagian 2: Fahmul Tarakib</h2><p>40 Soal - Tata Bahasa Arab</p></div>';
+else if(currentQ === 90) sectionTitle = '<div class="section-title"><h2>📚 Bagian 3: Fahmul Maqru\'</h2><p>50 Soal - Pemahaman Bacaan</p></div>';
+
+let audioBox = '';
+if(q.hasAudio){
+const dialog = dialogData[q.audioId];
+audioBox = `
+<div class="audio-box">
+<div class="audio-icon">🎧</div>
+<div class="audio-title">${dialog.title}</div>
+<button class="btn btn-audio" id="playBtn" data-audio-id="${q.audioId}" onclick="playAudio(${q.audioId})">
+▶️ PUTAR AUDIO
+</button>
+<div class="audio-controls">
+<button class="btn btn-secondary" onclick="stopSpeaking()">⏹️ STOP</button>
+<button class="btn btn-warning" onclick="playAudio(${q.audioId})">🔁 PUTAR ULANG</button>
+</div>
+<div class="speed-control">
+<label>⚡ Kecepatan:</label>
+<input type="range" min="0.5" max="1.5" step="0.1" value="${document.getElementById('audioSpeed').value}" onchange="document.getElementById('audioSpeed').value=this.value;this.nextElementSibling.textContent=this.value+'x'">
+<span>${document.getElementById('audioSpeed').value}x</span>
+</div>
+<div class="audio-info">💡 Dengarkan audio, lalu jawab pertanyaan. Audio bisa diputar ulang.</div>
+</div>`;
+}
+
+let readingBox = '';
+if(q.reading){
+readingBox = `<div class="reading-box"><div class="arabic-text">${q.reading}</div></div>`;
+}
+
+let optionsHtml = q.o.map((opt,i)=>{
+const checked = answers[currentQ] === i ? 'checked' : '';
+const selected = answers[currentQ] === i ? 'selected' : '';
+return `<div class="option ${selected}" onclick="selectOption(${i})">
+<input type="radio" name="q${currentQ}" value="${i}" ${checked}>
+<label>${String.fromCharCode(65+i)}. ${opt}</label>
+</div>`;
+}).join('');
+
+container.innerHTML = `
+${sectionTitle}
+<div class="question-box">
+<span class="question-number">Soal ${q.n} / 150</span>
+${audioBox}
+${readingBox}
+<div class="question-text">${q.q}</div>
+<div class="options">${optionsHtml}</div>
+</div>`;
+
+document.getElementById('infoSoal').textContent = `${currentQ+1}/150`;
+document.getElementById('progressFill').style.width = ((currentQ+1)/150*100)+'%';
+updateNavButtons();
+window.scrollTo(0,0);
+}
+
+function playAudio(audioId){
+const dialog = dialogData[audioId];
+if(!dialog) return;
+const cleanText = dialog.text.replace(/\n+/g, ' . ');
+speakArabic(cleanText);
+}
+
+function selectOption(idx){
+answers[currentQ] = idx;
+saveAnswers();
+renderQuestion();
+}
+
+function nextQuestion(){
+if(currentQ < 149){currentQ++;renderQuestion();}
+else alert('Ini soal terakhir!');
+}
+
+function prevQuestion(){
+if(currentQ > 0){currentQ--;renderQuestion();}
+}
+
+function updateNavButtons(){
+const btns = document.querySelectorAll('.q-nav-btn');
+btns.forEach((btn,i)=>{
+btn.className = 'q-nav-btn';
+if(answers[i] !== null) btn.classList.add('answered');
+if(i === currentQ) btn.classList.add('current');
+});
+}
+
+function showNavModal(){
+const grid = document.getElementById('navGrid');
+grid.innerHTML = '';
+for(let i=0;i<150;i++){
+const btn = document.createElement('button');
+btn.className = 'q-nav-btn';
+btn.textContent = i+1;
+if(answers[i] !== null) btn.classList.add('answered');
+if(i === currentQ) btn.classList.add('current');
+btn.onclick = ()=>{currentQ=i;renderQuestion();closeNavModal()};
+grid.appendChild(btn);
+}
+document.getElementById('navModal').classList.add('active');
+}
+
+function closeNavModal(){
+document.getElementById('navModal').classList.remove('active');
+}
+
+function konfirmasiSubmit(){
+const answered = answers.filter(a=>a!==null).length;
+const unanswered = 150 - answered;
+document.getElementById('confirmText').innerHTML = `
+<p>Anda telah menjawab <strong>${answered}</strong> dari <strong>150</strong> soal.</p>
+<p style="color:${unanswered>0?'#dc3545':'#28a745'}">
+${unanswered>0 ? `⚠️ Masih ada ${unanswered} soal belum dijawab!` : '✅ Semua soal sudah dijawab!'}
+</p>
+<p style="margin-top:10px">Apakah Anda yakin ingin mengirim jawaban?</p>`;
+document.getElementById('confirmModal').classList.add('active');
+}
+
+function closeConfirmModal(){
+document.getElementById('confirmModal').classList.remove('active');
+}
+
+function submitTest(){
+clearInterval(timerInterval);
+stopSpeaking();
+let benar = 0, bag1=0, bag2=0, bag3=0;
+soalData.forEach((q,i)=>{
+if(answers[i] === q.a){
+benar++;
+if(q.s==='Fahmul Masmu\'') bag1++;
+else if(q.s==='Fahmul Tarakib') bag2++;
+else bag3++;
+}
+});
+const nilai = Math.round(benar/150*100);
+const waktuSelesai = new Date().toLocaleString('id-ID');
+const result = {
+userData: userData,
+waktuSelesai: waktuSelesai,
+benar: benar,
+total: 150,
+nilai: nilai,
+bag1: bag1,
+bag2: bag2,
+bag3: bag3,
+answers: answers
+};
+localStorage.setItem('toafl_result_'+userData.nim, JSON.stringify(result));
+document.getElementById('finalScore').textContent = nilai;
+document.getElementById('rNama').textContent = userData.nama;
+document.getElementById('rNim').textContent = userData.nim;
+document.getElementById('rKelas').textContent = userData.kelas;
+document.getElementById('rDosen').textContent = userData.dosen;
+document.getElementById('rBenar').textContent = benar;
+document.getElementById('rWaktu').textContent = waktuSelesai;
+document.getElementById('rBag1').textContent = bag1;
+document.getElementById('rBag2').textContent = bag2;
+document.getElementById('rBag3').textContent = bag3;
+document.getElementById('testSection').style.display = 'none';
+document.getElementById('resultSection').classList.add('active');
+closeConfirmModal();
+}
+
+function saveAnswers(){
+localStorage.setItem('toafl_answers_'+userData.nim, JSON.stringify({answers:answers,timeLeft:timeLeft}));
+}
+
+function loadSavedAnswers(){
+const saved = localStorage.getItem('toafl_answers_'+userData.nim);
+if(saved){
+const data = JSON.parse(saved);
+answers = data.answers;
+timeLeft = data.timeLeft;
+}
+}
+
+function shareToWhatsApp(){
+const result = JSON.parse(localStorage.getItem('toafl_result_'+userData.nim));
+const text = `*📝 HASIL POST-TEST TOAFL*
+━━━━━━━━━━━━━━━
+*Nama:* ${result.userData.nama}
+*NIM:* ${result.userData.nim}
+*Kelas:* ${result.userData.kelas}
+*Dosen:* ${result.userData.dosen}
+━━━━━━━━━━━━━━━
+*Nilai:* ${result.nilai}/100
+*Benar:* ${result.benar}/150
+
+📊 *Detail Per Bagian:*
+• 🎧 Fahmul Masmu': ${result.bag1}/50
+• 📖 Fahmul Tarakib: ${result.bag2}/40
+• 📚 Fahmul Maqru': ${result.bag3}/50
+
+*Waktu Selesai:* ${result.waktuSelesai}
+━━━━━━━━━━━━━━━
+_Dikirim melalui Aplikasi Post-Test TOAFL_`;
+window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank');
+}
+
+function downloadResult(){
+const result = JSON.parse(localStorage.getItem('toafl_result_'+userData.nim));
+let content = `HASIL POST-TEST TOAFL
+================================
+Nama      : ${result.userData.nama}
+NIM       : ${result.userData.nim}
+Kelas     : ${result.userData.kelas}
+Dosen     : ${result.userData.dosen}
+Waktu     : ${result.waktuSelesai}
+================================
+NILAI     : ${result.nilai}/100
+BENAR     : ${result.benar}/150
+================================
+DETAIL PER BAGIAN:
+• Fahmul Masmu'  : ${result.bag1}/50
+• Fahmul Tarakib : ${result.bag2}/40
+• Fahmul Maqru'  : ${result.bag3}/50
+================================`;
+const blob = new Blob([content],{type:'text/plain'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `Hasil_TOAFL_${result.userData.nim}.txt`;
+a.click();
+}
+
+function downloadJSON(){
+const result = JSON.parse(localStorage.getItem('toafl_result_'+userData.nim));
+const blob = new Blob([JSON.stringify(result,null,2)],{type:'application/json'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `Detail_TOAFL_${result.userData.nim}.json`;
+a.click();
+}
+
+function reviewAnswers(){
+let reviewHtml = '<h3>🔍 Review Jawaban</h3>';
+soalData.forEach((q,i)=>{
+const userAns = answers[i];
+const correct = q.a;
+const isCorrect = userAns === correct;
+const status = userAns === null ? '<span class="status-badge" style="background:#ffc107;color:#000">Tidak dijawab</span>' :
+(isCorrect ? '<span class="status-badge status-correct">✓ Benar</span>' : '<span class="status-badge status-wrong">✗ Salah</span>');
+reviewHtml += `
+<div style="background:#f8f9fa;padding:10px;border-radius:8px;margin-bottom:8px;border-left:4px solid ${isCorrect?'#28a745':'#dc3545'}">
+<strong>Soal ${q.n}:</strong> ${q.q} ${status}<br>
+<small>Jawaban Anda: ${userAns!==null?q.o[userAns]:'-'} | Benar: ${q.o[correct]}</small>
+</div>`;
+});
+const modal = document.createElement('div');
+modal.className = 'modal active';
+modal.innerHTML = `<div class="modal-content" style="max-width:700px">${reviewHtml}<button class="btn btn-primary" onclick="this.parentElement.parentElement.remove()">Tutup</button></div>`;
+document.body.appendChild(modal);
+}
+
+window.addEventListener('load', () => checkTTS());
+</script>
+</body>
+</html>
